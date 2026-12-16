@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span>📚</span>
+            <h2>Smart Library</h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">🏠 Dashboard</a>
+            <a href="#books" class="nav-link">📖 Explore Books</a>
+            <a href="#categories" class="nav-link">📂 Categories</a>
+            <a href="#analytics" class="nav-link">📊 Analytics</a>
+            <a href="#favorites" class="nav-link">⭐ Favorites</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Smart Library</p>
+            <small>Your Digital Reading Space</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Welcome to your digital library!</p>
+            </div>
+
+            <div class="profile">
+                <span>👤</span>
+                <span>Student</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD OVERVIEW -->
+        <section class="dashboard-overview" id="overview">
+            <div class="welcome-banner">
+                <div>
+                    <h2>Discover Your Next Favorite Book</h2>
+                    <p>Explore thousands of books through your digital library.</p>
+                </div>
+                <span class="banner-icon">📚</span>
+            </div>
+
+            <div class="search-section">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search books, authors..."
+                >
+                <button id="searchBtn">Search Books</button>
+            </div>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span>📚</span>
+                    <h3 id="totalBooks">0</h3>
+                    <p>Books Found</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>✍️</span>
+                    <h3 id="totalAuthors">0</h3>
+                    <p>Authors</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>📂</span>
+                    <h3 id="totalCategories">0</h3>
+                    <p>Categories</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- CATEGORIES / FILTERS -->
+        <section class="content-section" id="categories">
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Library</h2>
+                    <p>Find books by subject or publication year.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <select id="subjectFilter">
+                    <option value="">All Subjects</option>
+                    <option value="computer_science">Computer Science</option>
+                    <option value="science">Science</option>
+                    <option value="history">History</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="literature">Literature</option>
+                </select>
+
+                <input
+                    type="number"
+                    id="yearFilter"
+                    placeholder="Publication year"
+                    min="1"
+                >
+
+                <button id="clearFilters">Clear Filters</button>
+            </div>
+        </section>
+
+        <!-- EXPLORE BOOKS -->
+        <section class="content-section" id="books">
+            <div class="section-heading">
+                <div>
+                    <h2>Discover Books</h2>
+                    <p>Explore books from Open Library.</p>
+                </div>
+                <span id="resultCount">Loading books...</span>
+            </div>
+
+            <div class="books-grid" id="booksContainer">
+                <p>Loading books...</p>
+            </div>
+        </section>
+
+        <!-- FAVORITES -->
+        <section class="content-section" id="favorites">
+            <div class="section-heading">
+                <div>
+                    <h2>My Favorite Books ⭐</h2>
+                    <p>Your saved books are collected here.</p>
+                </div>
+                <span id="favoriteCount">0 favorites</span>
+            </div>
+
+            <div class="books-grid" id="favoritesContainer">
+                <p class="empty-message">You have not added any favorite books yet.</p>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="content-section" id="analytics">
+            <div class="section-heading">
+                <div>
+                    <h2>Library Analytics</h2>
+                    <p>Subject distribution of the currently loaded books.</p>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <canvas id="booksChart"></canvas>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <p>© 2026 Smart Library Dashboard | Powered by Open Library API</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
